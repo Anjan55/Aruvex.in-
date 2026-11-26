@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aruvex.in | Offensive Precision &amp; Fix-Ready Cybersecurity Audits</title>
+  <meta name="description" content="Aruvex.in — Enterprise-grade VAPT (WPT, MPT, APT, CEH), AWS Cloud Security, Linux Server Hardening, Python Security Automation, and CHFI Digital Forensics in Visakhapatnam, India starting at ₹4,999." />
+
+  <!-- Brand Favicon matching the Cyan & Emerald Shield Crest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M32 6L54 15V31C54 45.5 44.5 56.5 32 60C19.5 56.5 10 45.5 10 31V15L32 6Z' fill='%230b111e' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpath d='M32 16L44 45H38.5L32 29L25.5 45H20L32 16Z' fill='%23ffffff'/%3E%3Cpath d='M25 38L46 24M46 24H37M46 24V33' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Terminal & Prices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05080f',
+            surface: '#0b111e',
+            cybercyan: '#00f0ff',
+            cyberemerald: '#10b981',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 24px -4px rgba(0, 240, 255, 0.42)',
+            'cyan-glow-lg': '0 0 38px -4px rgba(0, 240, 255, 0.65)',
+            'emerald-glow': '0 0 24px -4px rgba(16, 185, 129, 0.42)',
+          },
+          keyframes: {
+            gridDrift: {
+              '0%': { backgroundPosition: '0px 0px' },
+              '100%': { backgroundPosition: '48px 48px' },
+            }
+          },
+          animation: {
+            'grid-drift': 'gridDrift 18s linear infinite',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-[#05080f] text-slate-200 font-sans antialiased selection:bg-[#00f0ff]/25 selection:text-[#00f0ff] overflow-x-hidden">
+
+  <!-- =====================================================================
+       ANIMATED CYBER GRID & AMBIENT RADIAL GLOW LAYER
+       ===================================================================== -->
+  <div class="fixed inset-0 -z-10 pointer-events-none">
+    <!-- Subtle Animated Cyber Grid -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,240,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,240,255,0.045)_1px,transparent_1px)] bg-[size:48px_48px] animate-grid-drift"></div>
+    <!-- Top Cyan Radial Spotlight -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[92vw] max-w-5xl h-[480px] bg-[radial-gradient(ellipse_at_top,rgba(0,240,255,0.13),transparent_70%)]"></div>
+    <!-- Bottom-Right Emerald Ambient Glow -->
+    <div class="absolute bottom-0 right-0 w-[60vw] max-w-2xl h-[420px] bg-[radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.09),transparent_70%)]"></div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION BANNER (Replaces alert() cleanly)
+       ===================================================================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-[#0b111e]/95 border border-[#00f0ff]/45 text-slate-100 shadow-cyan-glow backdrop-blur-xl transition-all duration-300">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] animate-pulse shrink-0"></span>
+    <span id="toast-message" class="text-xs sm:text-sm font-medium">Action completed.</span>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY NAVIGATION BAR (WITH CROPPED SHIELD CREST EMBLEM)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#05080f]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Aruvex.in Shield Logo + Wordmark -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden bg-[#04080e] border border-[#00f0ff]/50 shadow-cyan-glow group-hover:scale-105 group-hover:border-[#10b981]/70 transition-all">
+            <!-- Primary Logo Crest Cropped Cleanly to the 3D Shield Emblem -->
+            <img
+              src="Aruvex logo.png"
+              alt="Aruvex.in Shield Emblem"
+              class="w-full h-full object-cover object-[50%_27%] scale-[1.95] brightness-110 contrast-110"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Seamless Fallback Vector Crest matching Aruvex logo.png -->
+            <svg class="hidden w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="navShieldGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00f0ff" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <path d="M20 3L34 9V20C34 29.5 28 36 20 38C12 36 6 29.5 6 20V9L20 3Z" fill="#091220" stroke="url(#navShieldGrad)" stroke-width="2.2" />
+              <path d="M20 10L28 29H24.3L20 18.5L15.7 29H12L20 10Z" fill="#e2e8f0" />
+              <path d="M15 24.5L29 15M29 15H23M29 15V21" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-xl font-bold tracking-tight text-white leading-none">
+                Aruvex
+              </span>
+              <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#00f0ff]/20 to-[#10b981]/20 border border-[#00f0ff]/40 font-mono text-[11px] font-bold text-[#00f0ff] leading-none">
+                .in
+              </span>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-1">
+              Cyber Defense &bull; Forensics
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-[#00f0ff] transition-colors">Services</a>
+          <a href="#edge" class="hover:text-[#00f0ff] transition-colors">Remediation Edge</a>
+          <a href="#pricing" class="hover:text-[#00f0ff] transition-colors">Pricing &amp; Quote</a>
+          <a href="#process" class="hover:text-[#00f0ff] transition-colors">Process</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openProposalModal({ presetService: 'Starter Health Check (₹4,999)', presetBudget: '₹4,999' })"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-sm shadow-cyan-glow hover:bg-[#3df4ff] hover:shadow-cyan-glow-lg active:scale-[0.98] transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span>Book ₹4,999 Audit</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-[#0b111e]/90 text-slate-300 hover:text-[#00f0ff] hover:border-[#00f0ff]/40 transition-colors"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#05080f]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/60 hover:text-[#00f0ff]">Services</a>
+      <a href="#edge" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/60 hover:text-[#00f0ff]">Remediation Edge</a>
+      <a href="#pricing" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/60 hover:text-[#00f0ff]">Pricing &amp; Quote</a>
+      <a href="#process" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-medium text-slate-200 hover:bg-slate-800/60 hover:text-[#00f0ff]">Process</a>
+      <button
+        type="button"
+        onclick="toggleMobileMenu(false); openProposalModal({ presetService: 'Starter Health Check (₹4,999)', presetBudget: '₹4,999' });"
+        class="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-sm shadow-cyan-glow"
+      >
+        Book ₹4,999 Audit
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION WITH FULL OFFICIAL BRAND CREST & LIVE TERMINAL
+       ===================================================================== -->
+  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+        <!-- Left Column: Value Proposition -->
+        <div class="lg:col-span-6 space-y-7">
+          <!-- Certification Trust Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0b111e]/90 border border-[#00f0ff]/35 text-[11px] sm:text-xs font-mono text-[#00f0ff] tracking-wide">
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10b981]"></span>
+            </span>
+            CERTIFIED CEH &bull; CHFI &bull; APT &bull; AWS ARCHITECTURE
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.55rem] font-bold tracking-tight text-white leading-[1.08]">
+            Offensive Precision.
+            <span class="block mt-1.5 bg-gradient-to-r from-[#00f0ff] via-teal-300 to-[#10b981] bg-clip-text text-transparent">
+              Fix-Ready Defense.
+            </span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+            Enterprise-grade VAPT, Linux &amp; AWS cloud hardening, Python security automation, and SHA-256 cryptographic forensics built for fast-moving startups and SMEs—engineered in Visakhapatnam, India starting at <span class="font-mono font-semibold text-white">₹4,999</span>.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-1">
+            <a
+              href="#pricing"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-sm sm:text-base shadow-cyan-glow hover:bg-[#3df4ff] hover:shadow-cyan-glow-lg active:scale-[0.98] transition-all"
+            >
+              <span>Build Instant Quote</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a
+              href="#services"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0b111e]/85 border border-slate-700/80 text-white font-display font-semibold text-sm sm:text-base hover:border-[#00f0ff]/60 hover:bg-slate-800/60 transition-all"
+            >
+              <span>Explore 9 Core Services</span>
+            </a>
+          </div>
+
+          <!-- Micro Trust Indicators -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Patch-Ready CLI &amp; Code Snippets</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>SHA-256 Evidence Manifest</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Free 14-Day Re-Test</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Official Aruvex.in Brand Crest + Live 'aruvex-cli' Terminal -->
+        <div class="lg:col-span-6 space-y-5">
+
+          <!-- Holographic Brand Identity Showcase Banner -->
+          <div class="relative rounded-2xl border border-[#00f0ff]/35 bg-[#04080e] shadow-cyan-glow overflow-hidden group">
+            <!-- Top Subtle Telemetry Header -->
+            <div class="flex items-center justify-between px-4 py-2 bg-[#09101d]/90 border-b border-slate-800/90 text-[10px] font-mono tracking-wider text-slate-400">
+              <span class="text-[#00f0ff] flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+                ARUVEX.IN // CYBER DEFENSE COMMAND
+              </span>
+              <span>VISAKHAPATNAM &bull; IN</span>
+            </div>
+
+            <!-- Full Official Logo Image -->
+            <div class="relative w-full h-[185px] sm:h-[215px] flex items-center justify-center bg-[#04080e] overflow-hidden">
+              <img
+                src="Aruvex logo.png"
+                alt="Aruvex.in Cyber Defense Official Logo"
+                class="w-full h-full object-contain sm:object-cover object-center mix-blend-lighten group-hover:scale-[1.03] transition-transform duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- High-Detail Vector Crest Fallback if Aruvex logo.png is not in the folder -->
+              <div class="hidden flex flex-col items-center justify-center py-4 px-6 text-center">
+                <svg class="w-20 h-20 mb-2" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="heroCrestGrad" x1="10" y1="8" x2="70" y2="72" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00f0ff" />
+                      <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M40 6L68 18V40C68 58 56 70 40 74C24 70 12 58 12 40V18L40 6Z" fill="#091220" stroke="url(#heroCrestGrad)" stroke-width="3" />
+                  <path d="M40 20L56 56H48.5L40 36L31.5 56H24L40 20Z" fill="#f8fafc" />
+                  <path d="M30 47L58 29M58 29H46M58 29V41" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="font-display text-2xl font-bold tracking-[0.2em] bg-gradient-to-r from-[#00f0ff] via-white to-[#10b981] bg-clip-text text-transparent">
+                  ARUVEX
+                </div>
+                <div class="font-mono text-[11px] tracking-[0.28em] text-[#10b981] mt-0.5">
+                  .IN CYBER DEFENSE
+                </div>
+              </div>
+              <!-- Subtle Bottom Vignette Blend -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#04080e] to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Live Interactive 'aruvex-cli' Security Terminal -->
+          <div class="relative rounded-2xl border border-slate-700/80 bg-[#090e1a]/95 backdrop-blur-xl shadow-2xl overflow-hidden">
+            <!-- Window Titlebar -->
+            <div class="flex items-center justify-between gap-2 px-4 py-3 bg-[#0e1628] border-b border-slate-800">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-3 h-3 rounded-full bg-rose-500/85 shrink-0"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/85 shrink-0"></span>
+                <span class="w-3 h-3 rounded-full bg-[#10b981]/85 shrink-0"></span>
+                <span class="ml-2 text-xs font-mono text-slate-300 truncate">aruvex-cli &mdash; ops@aruvex.in</span>
+              </div>
+              <button
+                id="rerun-scan-btn"
+                type="button"
+                onclick="runTerminalSimulation()"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/35 hover:bg-[#00f0ff] hover:text-[#05080f] transition-all"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Re-run Scan</span>
+              </button>
+            </div>
+
+            <!-- Live Progress Header -->
+            <div class="px-4 py-2 bg-[#05080f]/80 border-b border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+              <span id="terminal-status" class="text-[#00f0ff] truncate">EXECUTING: aruvex-cli --scan all --sha256-manifest</span>
+              <span id="terminal-percent" class="text-[#10b981] font-bold ml-2">0%</span>
+            </div>
+            <div class="w-full h-1 bg-slate-800">
+              <div id="terminal-progress" class="h-full w-0 bg-gradient-to-r from-[#00f0ff] to-[#10b981] transition-all duration-300"></div>
+            </div>
+
+            <!-- Terminal Stream Output -->
+            <div id="terminal-output" class="p-4 sm:p-5 h-[265px] sm:h-[285px] overflow-y-auto font-mono text-xs sm:text-[12.5px] leading-relaxed space-y-2 text-slate-300">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Live Severity & Fix Counters Footer -->
+            <div class="grid grid-cols-3 border-t border-slate-800 bg-[#070b14] text-center py-2.5 px-3 font-mono text-[11px]">
+              <div>
+                <span class="text-slate-500 block">CRITICAL</span>
+                <span id="counter-critical" class="text-rose-400 font-bold text-sm">0</span>
+              </div>
+              <div class="border-x border-slate-800">
+                <span class="text-slate-500 block">HIGH</span>
+                <span id="counter-high" class="text-amber-400 font-bold text-sm">0</span>
+              </div>
+              <div>
+                <span class="text-slate-500 block">FIXED / VERIFIED</span>
+                <span id="counter-fixed" class="text-[#10b981] font-bold text-sm">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. INTERACTIVE 9-SERVICE CATALOG WITH CATEGORY FILTERS & SCOPE MODAL
+       ===================================================================== -->
+  <section id="services" class="py-20 sm:py-24 border-t border-slate-800/70 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#00f0ff]">9 Specialized Capabilities &bull; Aruvex.in</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Full-Spectrum Offensive, Cloud &amp; Forensic Catalog
+          </h2>
+          <p class="mt-3 text-slate-400 text-sm sm:text-base">
+            Inspect full technical deliverables via <strong class="text-slate-200">View Scope</strong> or toggle <strong class="text-[#00f0ff]">+ Quote</strong> on any card to build an instant INR estimate below.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="category-tabs">
+          <button type="button" data-filter="all" onclick="setServiceFilter('all')" class="filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-[#00f0ff] text-[#05080f] transition-all">
+            All Services (9)
+          </button>
+          <button type="button" data-filter="offensive" onclick="setServiceFilter('offensive')" class="filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-semibold bg-[#0b111e] text-slate-300 border border-slate-800 hover:border-[#00f0ff]/40 transition-all">
+            Offensive VAPT
+          </button>
+          <button type="button" data-filter="cloud" onclick="setServiceFilter('cloud')" class="filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-semibold bg-[#0b111e] text-slate-300 border border-slate-800 hover:border-[#00f0ff]/40 transition-all">
+            Cloud &amp; Linux
+          </button>
+          <button type="button" data-filter="forensics" onclick="setServiceFilter('forensics')" class="filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-semibold bg-[#0b111e] text-slate-300 border border-slate-800 hover:border-[#00f0ff]/40 transition-all">
+            Forensics &amp; Automation
+          </button>
+        </div>
+      </div>
+
+      <!-- 9-Service Cards Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. THE ARUVEX EDGE: FIX-READY REMEDIATION
+       ===================================================================== -->
+  <section id="edge" class="py-20 sm:py-24 border-t border-slate-800/70 bg-[#070b14]/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading -->
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#10b981]">Why Startups &amp; SMEs Choose Aruvex.in</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          The Aruvex Edge: Fix-Ready Remediation
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
+          Legacy security agencies charge lakhs and dump a 200-page raw scanner export on your engineers. Aruvex delivers verified exploits paired with copy-paste infrastructure fixes, SHA-256 evidence manifests, and complimentary verification re-testing.
+        </p>
+      </div>
+
+      <!-- 3-Column Comparison / Value Showcase -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Pillar 1: Patch-Ready CLI & Code Fixes -->
+        <div class="rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800/90 backdrop-blur-md hover:border-[#00f0ff]/45 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff]">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/25 text-rose-400 font-mono text-[10px]">
+                NO RAW PDF DUMPS
+              </span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">Patch-Ready CLI &amp; Code Fixes</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Every vulnerability comes with exact Nginx/Apache hardening headers, least-privilege AWS IAM JSON policies, Linux sysctl rules, and patched Python/Node.js snippets your developers can ship in minutes.
+            </p>
+          </div>
+
+          <!-- Mini Code Fix Preview -->
+          <div class="mt-6 p-3.5 rounded-xl bg-[#05080f] border border-slate-800 font-mono text-[11px] text-slate-300 overflow-x-auto">
+            <div class="text-[#10b981] mb-1"># Fix: Enforce S3 BlockPublicAcls &amp; AES256</div>
+            <div class="text-slate-400">aws s3api put-public-access-block \</div>
+            <div class="text-[#00f0ff] pl-3">--bucket prod-client-assets \</div>
+            <div class="text-[#00f0ff] pl-3">--public-access-block-configuration BlockPublicAcls=true</div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Cryptographic Chain-of-Custody -->
+        <div class="rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800/90 backdrop-blur-md hover:border-[#00f0ff]/45 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 flex items-center justify-center text-[#10b981]">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] font-mono text-[10px]">
+                CHFI INTEGRITY
+              </span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">Cryptographic Chain-of-Custody</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Rooted in CHFI digital forensics standards, every audit report, PoC artifact, and incident log is sealed with verifiable <span class="text-slate-200 font-mono">SHA-256 / SHA-512</span> cryptographic digests for investor due diligence and legal compliance.
+            </p>
+          </div>
+
+          <!-- Mini Hash Manifest Preview -->
+          <div class="mt-6 p-3.5 rounded-xl bg-[#05080f] border border-slate-800 font-mono text-[11px] text-slate-300">
+            <div class="text-amber-400 mb-1">MANIFEST: ARV-REPORT-2026.pdf</div>
+            <div class="text-slate-400 truncate">SHA256: 9f86d081884c7d659a2feaa0c55ad015...</div>
+            <div class="text-[#10b981] mt-1">[VERIFIED TAMPER-EVIDENT SEAL]</div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Free Verification Re-Test + Stamped Aruvex Attestation Seal -->
+        <div class="rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800/90 backdrop-blur-md hover:border-[#00f0ff]/45 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center text-[#00f0ff]">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#00f0ff]/10 border border-[#00f0ff]/25 text-[#00f0ff] font-mono text-[10px]">
+                14-DAY WINDOW
+              </span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">Free Verification Re-Test</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Finding flaws is only half the mission. Once your engineering team deploys our recommended patches, Aruvex performs a complimentary verification re-scan within 14 days and issues a clean <span class="text-white font-medium">Security Attestation Certificate</span>.
+            </p>
+          </div>
+
+          <!-- Stamped Attestation Certificate Mini Preview with Shield Logo -->
+          <div class="mt-6 p-3.5 rounded-xl bg-[#05080f] border border-slate-800 font-mono text-[11px] text-slate-300 flex items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">RETEST FEE:</span>
+                <span class="text-[#10b981] font-bold">₹0 (INCLUDED)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">SEAL:</span>
+                <span class="text-[#00f0ff] truncate">Aruvex.in Verified Badge</span>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-lg overflow-hidden border border-[#10b981]/50 bg-[#04080e] shrink-0">
+              <img
+                src="Aruvex logo.png"
+                alt="Aruvex Attestation Seal"
+                class="w-full h-full object-cover object-[50%_27%] scale-[1.95]"
+                onerror="this.style.display='none';"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. INTERACTIVE INR QUOTE BUILDER
+       ===================================================================== -->
+  <section id="pricing" class="py-20 sm:py-24 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#00f0ff]">Transparent Startup &amp; SME Pricing</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Interactive INR Quote Builder
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+          Step 1: Choose a base security tier starting at <span class="font-mono text-[#00f0ff] font-semibold">₹4,999</span>. Step 2: Toggle any of our 9 core modules or extra target extensions for an instant subtotal and delivery timeline.
+        </p>
+      </div>
+
+      <!-- STEP 1: Base Tier Radio Cards -->
+      <div class="mb-4 flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-[#00f0ff]/15 text-[#00f0ff] font-mono text-xs font-bold">STEP 01</span>
+        <h3 class="font-display text-lg font-bold text-white">Select Base Engagement Tier</h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12" id="tier-grid">
+        <!-- Tier 1: Starter Health Check -->
+        <div
+          data-tier="starter"
+          onclick="selectBaseTier('starter')"
+          class="tier-card cursor-pointer relative rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800 backdrop-blur-md hover:border-[#00f0ff]/50 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300">SINGLE ASSET</span>
+              <span class="tier-radio w-5 h-5 rounded-full border-2 border-slate-600 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#00f0ff] hidden"></span>
+              </span>
+            </div>
+            <h4 class="mt-4 font-display text-xl font-bold text-white">Starter Health Check</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Single web app or Linux server audit + fix guide.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="font-mono text-3xl sm:text-4xl font-bold text-white">₹4,999</span>
+              <span class="text-xs font-mono text-slate-400">/ one-time</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>1 Web App (OWASP Top 10) or Linux Server</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Patch-Ready CLI &amp; Code Remediation Guide</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>SHA-256 Hashed Executive + Tech Report</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>Est. Delivery: 2–3 Days</span>
+            <span class="tier-status-text">Select Tier</span>
+          </div>
+        </div>
+
+        <!-- Tier 2: Full-Stack VAPT + Cloud (Default Selected) -->
+        <div
+          data-tier="fullstack"
+          onclick="selectBaseTier('fullstack')"
+          class="tier-card cursor-pointer relative rounded-2xl p-6 sm:p-7 bg-[#0b111e] border-2 border-[#00f0ff] shadow-cyan-glow backdrop-blur-md transition-all flex flex-col justify-between"
+        >
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#00f0ff] text-[#05080f] font-display text-[11px] font-bold tracking-wide uppercase">
+            Most Popular
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-[#00f0ff]/15 text-[#00f0ff]">STARTUP STACK</span>
+              <span class="tier-radio w-5 h-5 rounded-full border-2 border-[#00f0ff] flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#00f0ff]"></span>
+              </span>
+            </div>
+            <h4 class="mt-4 font-display text-xl font-bold text-white">Full-Stack VAPT + Cloud</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Web/API pentest + AWS/Linux hardening + re-test.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="font-mono text-3xl sm:text-4xl font-bold text-white">₹14,999</span>
+              <span class="text-xs font-mono text-slate-400">/ engagement</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#00f0ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Deep Web &amp; REST/GraphQL API Pentest</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#00f0ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>AWS IAM/S3/VPC + CIS Linux Hardening</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#00f0ff] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Free 14-Day Re-Test + Attestation Badge</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-[#00f0ff]">
+            <span>Est. Delivery: 4–6 Days</span>
+            <span class="tier-status-text">Selected</span>
+          </div>
+        </div>
+
+        <!-- Tier 3: Enterprise Shield Retainer -->
+        <div
+          data-tier="enterprise"
+          onclick="selectBaseTier('enterprise')"
+          class="tier-card cursor-pointer relative rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800 backdrop-blur-md hover:border-[#10b981]/50 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-[#10b981]/15 text-[#10b981]">MULTI-ASSET</span>
+              <span class="tier-radio w-5 h-5 rounded-full border-2 border-slate-600 flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#00f0ff] hidden"></span>
+              </span>
+            </div>
+            <h4 class="mt-4 font-display text-xl font-bold text-white">Enterprise Shield Retainer</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400">Multi-asset APT/WPT/MPT + Python automation + priority DFIR.</p>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="font-mono text-3xl sm:text-4xl font-bold text-white">₹29,999</span>
+              <span class="text-xs font-mono text-slate-400">/ cycle</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Full-Scope APT + Web + Mobile App Pentesting</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Custom Python Security Automation Scripts</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                <span>Priority CHFI Digital Forensics &amp; Incident SLA</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>Est. Delivery: 7–10 Days</span>
+            <span class="tier-status-text">Select Tier</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Modular Add-Ons & Live Quote Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Modular Add-Ons Checkboxes -->
+        <div class="lg:col-span-7 rounded-2xl p-6 sm:p-7 bg-[#0b111e]/85 border border-slate-800 backdrop-blur-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-[#10b981]/15 text-[#10b981] font-mono text-xs font-bold">STEP 02</span>
+                <h3 class="font-display text-lg font-bold text-white">Add Core Modules &amp; Scope Extensions</h3>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Synced live with the <span class="text-[#00f0ff] font-mono">+ Quote</span> toggles in the service catalog above.</p>
+            </div>
+            <button type="button" onclick="clearAllQuoteAddons()" class="text-xs font-mono text-slate-400 hover:text-[#00f0ff] transition-colors">
+              Clear All
+            </button>
+          </div>
+
+          <!-- Dynamically Rendered Add-On List -->
+          <div id="quote-addons-container" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Sticky Live Estimate Summary Panel -->
+        <div class="lg:col-span-5 rounded-2xl p-6 sm:p-7 bg-gradient-to-b from-[#0b111e] to-[#070b14] border border-[#00f0ff]/40 shadow-cyan-glow backdrop-blur-xl sticky top-24">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <span class="text-xs font-mono uppercase tracking-widest text-[#00f0ff]">Live Itemized Estimate</span>
+            <span id="quote-delivery-badge" class="px-2.5 py-1 rounded-md bg-[#10b981]/15 text-[#10b981] text-[11px] font-mono font-semibold">
+              Est. 4–6 Days
+            </span>
+          </div>
+
+          <!-- Line Items -->
+          <div id="quote-line-items" class="py-5 space-y-3 text-sm border-b border-slate-800 max-h-64 overflow-y-auto">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Total INR Display -->
+          <div class="py-5 flex items-end justify-between">
+            <div>
+              <span class="block text-xs font-mono text-slate-400 uppercase">Estimated Subtotal</span>
+              <span class="text-[11px] text-slate-500">INR (₹) &bull; Free 14-day re-test included</span>
+            </div>
+            <div class="text-right">
+              <span id="quote-subtotal" class="font-mono text-3xl sm:text-4xl font-bold text-white tracking-tight">₹14,999</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-3">
+            <button
+              type="button"
+              onclick="openProposalFromQuote()"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-sm sm:text-base shadow-cyan-glow hover:bg-[#3df4ff] active:scale-[0.98] transition-all"
+            >
+              <span>Request Proposal with This Quote</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyItemizedQuote()"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#05080f]/90 border border-slate-700 text-slate-300 text-xs font-mono hover:border-[#00f0ff]/50 hover:text-white transition-all"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy Itemized Quote</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. ENGAGEMENT PROCESS SECTION
+       ===================================================================== -->
+  <section id="process" class="py-20 sm:py-24 border-t border-slate-800/70 bg-[#070b14]/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#10b981]">Execution Workflow</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          From Scoping to Attestation in 4 Precision Steps
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl p-6 bg-[#0b111e]/80 border border-slate-800/90 backdrop-blur-md hover:border-[#00f0ff]/40 transition-all">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 font-mono text-sm font-bold text-[#00f0ff]">01</span>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">NDA &amp; Attack Surface Scope</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">We execute a mutual NDA, verify asset ownership, and lock in zero-downtime rules of engagement within 4 hours.</p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#0b111e]/80 border border-slate-800/90 backdrop-blur-md hover:border-[#00f0ff]/40 transition-all">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/30 font-mono text-sm font-bold text-[#00f0ff]">02</span>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Manual + Automated Exploitation</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">Custom Python recon pipelines pair with deep manual exploitation across web, mobile, AWS IAM, and Linux kernels.</p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#0b111e]/80 border border-slate-800/90 backdrop-blur-md hover:border-[#10b981]/40 transition-all">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 font-mono text-sm font-bold text-[#10b981]">03</span>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">SHA-256 Fix-Ready Report</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">Receive a cryptographically hashed report featuring CVSS v3.1 scores, PoC steps, and exact CLI/code patches.</p>
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#0b111e]/80 border border-slate-800/90 backdrop-blur-md hover:border-[#10b981]/40 transition-all">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#10b981]/10 border border-[#10b981]/30 font-mono text-sm font-bold text-[#10b981]">04</span>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">14-Day Free Verification Re-Test</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">After your developers apply patches, we re-verify every finding at zero extra cost and issue a clean attestation letter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER (WITH OFFICIAL SHIELD LOGO EMBLEM)
+       ===================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-[#04060b] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800/70">
+
+        <!-- Brand & Location -->
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-xl overflow-hidden bg-[#04080e] border border-[#00f0ff]/45 shadow-cyan-glow flex items-center justify-center shrink-0">
+            <img
+              src="Aruvex logo.png"
+              alt="Aruvex.in Shield Crest"
+              class="w-full h-full object-cover object-[50%_27%] scale-[1.95] brightness-110"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 3L34 9V20C34 29.5 28 36 20 38C12 36 6 29.5 6 20V9L20 3Z" fill="#091220" stroke="#00f0ff" stroke-width="2.2" />
+              <path d="M20 10L28 29H24.3L20 18.5L15.7 29H12L20 10Z" fill="#e2e8f0" />
+              <path d="M15 24.5L29 15M29 15H23M29 15V21" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-lg font-bold text-white">Aruvex</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-[#00f0ff]/15 border border-[#00f0ff]/35 font-mono text-[11px] font-bold text-[#00f0ff]">.in</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">Visakhapatnam, Andhra Pradesh, India</p>
+            <a href="mailto:security@aruvex.in" class="mt-1 inline-block font-mono text-xs text-[#00f0ff] hover:underline">
+              security@aruvex.in
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs sm:text-sm text-slate-400">
+          <a href="#services" class="hover:text-[#00f0ff] transition-colors">Services (9)</a>
+          <a href="#edge" class="hover:text-[#00f0ff] transition-colors">Remediation Edge</a>
+          <a href="#pricing" class="hover:text-[#00f0ff] transition-colors">INR Quote Builder</a>
+          <a href="#process" class="hover:text-[#00f0ff] transition-colors">Process</a>
+          <button type="button" onclick="openProposalModal()" class="text-[#00f0ff] font-semibold hover:underline">
+            Book ₹4,999 Audit
+          </button>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+        <p>&copy; 2026 Aruvex.in. All rights reserved.</p>
+        <p>Authorized Offensive Security &bull; Strict Mutual NDA &bull; SHA-256 Verified Reports</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: SERVICE TECHNICAL SCOPE & DELIVERABLES MODAL
+       ===================================================================== -->
+  <div id="scope-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-[#0b111e] border border-[#00f0ff]/45 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-800 bg-[#070b14]">
+        <div>
+          <span id="scope-modal-badge" class="inline-block px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-[#00f0ff]/15 text-[#00f0ff] mb-2">
+            SERVICE CODE
+          </span>
+          <h3 id="scope-modal-title" class="font-display text-xl sm:text-2xl font-bold text-white">
+            Service Name
+          </h3>
+        </div>
+        <button type="button" onclick="closeScopeModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close scope modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <p id="scope-modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-widest text-[#10b981] mb-3">
+            Full Technical Deliverables &amp; Audit Scope
+          </h4>
+          <ul id="scope-modal-deliverables" class="space-y-2.5 text-sm text-slate-200">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#05080f] border border-slate-800">
+            <span class="block text-[11px] font-mono text-slate-400 uppercase">Frameworks &amp; Tooling</span>
+            <span id="scope-modal-tools" class="mt-1 block text-xs sm:text-sm font-medium text-white"></span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#05080f] border border-slate-800">
+            <span class="block text-[11px] font-mono text-slate-400 uppercase">Turnaround Time</span>
+            <span id="scope-modal-turnaround" class="mt-1 block text-xs sm:text-sm font-mono font-semibold text-[#00f0ff]"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-5 border-t border-slate-800 bg-[#070b14] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span id="scope-modal-price" class="font-mono text-sm font-bold text-[#10b981]">₹4,999+</span>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button
+            id="scope-modal-quote-btn"
+            type="button"
+            class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#00f0ff]/45 bg-[#00f0ff]/10 text-[#00f0ff] font-mono font-semibold text-xs sm:text-sm hover:bg-[#00f0ff]/20 transition-all"
+          >
+            + Add to Quote
+          </button>
+          <button
+            id="scope-modal-book-btn"
+            type="button"
+            class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-xs sm:text-sm shadow-cyan-glow hover:bg-[#3df4ff] transition-all"
+          >
+            Request Proposal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CONSULTATION & PROPOSAL REQUEST MODAL (ARV-2026-XXXX)
+       ===================================================================== -->
+  <div id="proposal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl bg-[#0b111e] border border-[#00f0ff]/45 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between p-5 sm:p-6 border-b border-slate-800 bg-[#070b14]">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg overflow-hidden border border-[#00f0ff]/40 bg-[#04080e] shrink-0">
+            <img
+              src="Aruvex logo.png"
+              alt="Aruvex Shield"
+              class="w-full h-full object-cover object-[50%_27%] scale-[1.95]"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-[#10b981]">Aruvex.in &bull; Response SLA &lt; 4 Hours</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">Request Security Audit Proposal</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeProposalModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close proposal modal">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Proposal Form -->
+      <form id="proposal-form" onsubmit="submitProposalForm(event)" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="prop-name" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name *</label>
+            <input id="prop-name" type="text" required placeholder="e.g. Karthik Varma" class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00f0ff]" />
+          </div>
+          <div>
+            <label for="prop-email" class="block text-xs font-medium text-slate-300 mb-1.5">Work Email *</label>
+            <input id="prop-email" type="email" required placeholder="karthik@company.in" class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00f0ff]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="prop-domain" class="block text-xs font-medium text-slate-300 mb-1.5">Company / Domain URL *</label>
+            <input id="prop-domain" type="text" required placeholder="e.g. app.client.in" class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00f0ff]" />
+          </div>
+          <div>
+            <label for="prop-env" class="block text-xs font-medium text-slate-300 mb-1.5">Target Environment *</label>
+            <select id="prop-env" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-sm text-white focus:outline-none focus:border-[#00f0ff]">
+              <option value="Web App / API">Web App / API</option>
+              <option value="AWS Cloud">AWS Cloud</option>
+              <option value="Linux Server">Linux Server</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="Incident Forensics">Incident Forensics</option>
+              <option value="Multi-Asset">Multi-Asset</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="prop-services" class="block text-xs font-medium text-slate-300 mb-1.5">Selected Services *</label>
+            <input id="prop-services" type="text" required value="Starter Health Check (₹4,999)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-[#00f0ff]" />
+          </div>
+          <div>
+            <label for="prop-budget" class="block text-xs font-medium text-slate-300 mb-1.5">Est. INR Budget *</label>
+            <input id="prop-budget" type="text" required value="₹4,999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 font-mono text-sm font-semibold text-[#00f0ff] focus:outline-none focus:border-[#00f0ff]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="prop-notes" class="block text-xs font-medium text-slate-300 mb-1.5">Project Notes &amp; Compliance Deadlines</label>
+          <textarea id="prop-notes" rows="3" placeholder="Share number of endpoints, AWS accounts, Linux servers, or launch deadlines..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#05080f] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00f0ff]"></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00f0ff] text-[#05080f] font-display font-bold text-sm shadow-cyan-glow hover:bg-[#3df4ff] active:scale-[0.98] transition-all"
+        >
+          <span>Confirm &amp; Generate Ticket ID</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500">
+          Direct desk: <span class="font-mono text-slate-400">security@aruvex.in</span> &bull; Visakhapatnam, India &bull; Mutual NDA included.
+        </p>
+      </form>
+
+      <!-- Confirmed Booking View -->
+      <div id="proposal-confirmed" class="hidden p-7 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#10b981]/15 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] shadow-emerald-glow">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <span id="confirmed-ticket-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#05080f] border border-[#00f0ff]/40 font-mono text-xs font-bold text-[#00f0ff]">
+            ARV-2026-4819
+          </span>
+          <h4 class="mt-3 font-display text-xl font-bold text-white">Audit Proposal Dispatched!</h4>
+          <p id="confirmed-message" class="mt-2 text-sm text-slate-400 leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#05080f] border border-slate-800 text-left text-xs font-mono text-slate-300 space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-slate-500">RESPONSE SLA:</span>
+            <span class="text-[#10b981] font-semibold">&lt; 4 Hours</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">SECURITY DESK:</span>
+            <span class="text-[#00f0ff]">security@aruvex.in</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">RE-TEST POLICY:</span>
+            <span class="text-slate-200">Free within 14 days</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeProposalModal()" class="w-full px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display font-semibold text-sm transition-colors">
+          Back to Aruvex.in
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /* =========================================================================
+       1. DATA: 9 CORE ARUVEX.IN SERVICES & QUOTE EXTENSIONS
+       ========================================================================= */
+    const SERVICES = [
+      {
+        id: 'wpt',
+        code: 'WPT',
+        category: 'offensive',
+        categoryLabel: 'Offensive VAPT',
+        title: 'Web Penetration Testing (WPT)',
+        price: 4999,
+        priceLabel: '₹4,999+',
+        turnaround: '3–5 Business Days',
+        tools: 'OWASP Top 10, OWASP ASVS, Burp Suite Pro, Custom Fuzzers',
+        summary: 'OWASP Top 10, auth bypass, SQLi/XSS, API fuzzing, and business logic flaws with patch-ready code fixes.',
+        deliverables: [
+          'Full OWASP Top 10 & REST/GraphQL API endpoint vulnerability testing',
+          'Authentication, JWT, OAuth2, session fixation & RBAC privilege bypass checks',
+          'SQL injection, XSS, SSRF, IDOR, CSRF & multi-step business logic exploitation',
+          'Patch-ready Nginx/Apache headers & backend code remediation snippets',
+          'SHA-256 hashed report + complimentary verification re-test within 14 days'
+        ]
+      },
+      {
+        id: 'mpt',
+        code: 'MPT',
+        category: 'offensive',
+        categoryLabel: 'Offensive VAPT',
+        title: 'Mobile Penetration Testing (MPT)',
+        price: 6999,
+        priceLabel: '₹6,999+',
+        turnaround: '4–6 Business Days',
+        tools: 'OWASP MASVS, MobSF, Frida, Objection, Jadx',
+        summary: 'Android/iOS APK/IPA static & dynamic analysis, SSL pinning bypass, and insecure local storage audits.',
+        deliverables: [
+          'Decompilation & static binary analysis for hardcoded API keys and secrets',
+          'Dynamic instrumentation via Frida to test SSL pinning & root/jailbreak checks',
+          'Insecure local storage (SQLite, SharedPreferences, Keychain/Keystore) inspection',
+          'Mobile-to-backend API traffic tampering & token replay assessment',
+          'Platform-specific Android/iOS remediation guide + free 14-day re-test'
+        ]
+      },
+      {
+        id: 'apt',
+        code: 'APT',
+        category: 'offensive',
+        categoryLabel: 'Offensive VAPT',
+        title: 'Advanced Penetration Testing (APT)',
+        price: 9999,
+        priceLabel: '₹9,999+',
+        turnaround: '5–8 Business Days',
+        tools: 'MITRE ATT&CK, PTES, BloodHound, Impacket, C2 Emulation',
+        summary: 'Red-team adversary simulation, Active Directory/network lateral movement, and privilege escalation.',
+        deliverables: [
+          'Goal-oriented adversary simulation mapped to MITRE ATT&CK tactics',
+          'Internal network pivoting, Active Directory & Kerberoasting assessment',
+          'Linux/Windows local privilege escalation & credential dumping validation',
+          'Blue-team SIEM/EDR detection gap analysis & lateral movement containment',
+          'Executive attack-path map + step-by-step hardening playbook'
+        ]
+      },
+      {
+        id: 'ceh',
+        code: 'CEH VAPT',
+        category: 'offensive',
+        categoryLabel: 'Offensive VAPT',
+        title: 'Certified Ethical Hacking (CEH VAPT)',
+        price: 4999,
+        priceLabel: '₹4,999+',
+        turnaround: '2–3 Business Days',
+        tools: 'CEH Methodology, CVSS v3.1, Nmap, Nuclei, OpenVAS',
+        summary: 'Full-scope vulnerability assessment, external/internal reconnaissance, and zero-false-positive exploit validation.',
+        deliverables: [
+          'External attack surface discovery, subdomain enumeration & port mapping',
+          'CVE vulnerability scanning with manual researcher exploit verification',
+          'TLS/SSL cipher suite, DNSSEC, SPF/DKIM/DMARC email spoofing audit',
+          'Zero-false-positive risk register ranked by CVSS v3.1 severity',
+          'Immediate CLI quick-fix checklist + 14-day complimentary re-test'
+        ]
+      },
+      {
+        id: 'chfi',
+        code: 'CHFI DFIR',
+        category: 'forensics',
+        categoryLabel: 'Forensics & Automation',
+        title: 'Digital Forensics & Incident Response (CHFI)',
+        price: 5999,
+        priceLabel: '₹5,999+',
+        turnaround: 'Rapid Triage / 3–6 Days',
+        tools: 'CHFI Standards, ISO/IEC 27037, Volatility 3, Autopsy, SleuthKit',
+        summary: 'Disk/memory triage, log timeline reconstruction, and SHA-256/512 chain-of-custody evidence reports.',
+        deliverables: [
+          'Forensically sound disk, RAM & cloud log acquisition with SHA-256/512 hashes',
+          'Volatile memory analysis for injected processes, rootkits & C2 sockets',
+          'Chronological attack timeline reconstruction & root-cause attribution',
+          'Malware IOC extraction & breach containment/eradication checklist',
+          'Tamper-evident chain-of-custody report suitable for legal & compliance review'
+        ]
+      },
+      {
+        id: 'linux',
+        code: 'LINUX',
+        category: 'cloud',
+        categoryLabel: 'Cloud & Linux',
+        title: 'Linux Server Administration & Hardening',
+        price: 4999,
+        priceLabel: '₹4,999+',
+        turnaround: '2–3 Business Days',
+        tools: 'CIS Linux Benchmarks, Auditd, Fail2Ban, UFW/nftables, SELinux',
+        summary: 'CIS benchmark hardening, SSH/UFW/Fail2Ban lockdown, kernel tuning, and auditd monitoring.',
+        deliverables: [
+          'SSH daemon lockdown (Ed25519 keys, root disable, PAM & Fail2Ban jails)',
+          'Kernel sysctl network hardening & stateful firewall (UFW/nftables) rules',
+          'Least-privilege sudoers, file permissions & Auditd/AIDE integrity monitoring',
+          'Unattended security patching, systemd service sandboxing & log rotation',
+          'Before-and-after CIS Benchmark compliance score & reproducible shell script'
+        ]
+      },
+      {
+        id: 'python',
+        code: 'PYTHON',
+        category: 'forensics',
+        categoryLabel: 'Forensics & Automation',
+        title: 'Python Security Automation & Tooling',
+        price: 4999,
+        priceLabel: '₹4,999+',
+        turnaround: '3–6 Business Days',
+        tools: 'Python 3, AsyncIO, Boto3, Scapy, FastAPI, GitHub Actions',
+        summary: 'Custom recon scanners, automated log parsers, integrity monitors, and API security scripts.',
+        deliverables: [
+          'Custom asynchronous recon, subdomain & exposed-port monitoring scripts',
+          'Automated auth/web log anomaly parser with Slack/Telegram/Email alerts',
+          'SHA-256 file & configuration drift integrity daemon for production hosts',
+          'CI/CD pipeline security gates for secret detection & API fuzzing',
+          'Clean, commented Python source code with full IP ownership & docs'
+        ]
+      },
+      {
+        id: 'aws-audit',
+        code: 'AWS SEC',
+        category: 'cloud',
+        categoryLabel: 'Cloud & Linux',
+        title: 'AWS Cloud Security Audit',
+        price: 5999,
+        priceLabel: '₹5,999+',
+        turnaround: '3–4 Business Days',
+        tools: 'CIS AWS Foundations, Prowler, ScoutSuite, AWS Security Hub',
+        summary: 'IAM least-privilege review, S3/RDS exposure checks, VPC security groups, and CloudTrail/GuardDuty setup.',
+        deliverables: [
+          'IAM users, roles, inline policies, MFA & privilege escalation path audit',
+          'S3 bucket public access blocks, bucket policies & KMS encryption review',
+          'VPC security groups, NACLs, RDS snapshots & EC2 IMDSv2 enforcement',
+          'Multi-region CloudTrail, GuardDuty & VPC Flow Logs alerting setup',
+          'Copy-paste AWS CLI commands & least-privilege IAM JSON policy fixes'
+        ]
+      },
+      {
+        id: 'aws-saa',
+        code: 'AWS SAA',
+        category: 'cloud',
+        categoryLabel: 'Cloud & Linux',
+        title: 'AWS Solutions Architect Associate Readiness',
+        price: 4999,
+        priceLabel: '₹4,999+',
+        turnaround: '3–5 Business Days',
+        tools: 'AWS Well-Architected Framework (SAA-C03), VPC, WAF, CloudFront',
+        summary: 'High-availability VPC design, cost-optimized Well-Architected review, and IAM & deployment blueprint.',
+        deliverables: [
+          'Multi-AZ high-availability VPC topology (public/private/isolated subnets)',
+          'AWS Well-Architected review across Security, Reliability & Cost pillars',
+          'CloudFront + AWS WAF + Shield perimeter architecture blueprint',
+          'EC2/RDS/S3 right-sizing & cost-optimization recommendations',
+          'Production-ready deployment architecture diagram & IAM role matrix'
+        ]
+      }
+    ];
+
+    const EXTRA_ADDONS = [
+      {
+        id: 'extra-target',
+        title: 'Additional Target / Subdomain / Microservice Scope',
+        price: 2500,
+        days: 1,
+        subtitle: 'Extend testing to +1 extra web app, API gateway, or Linux host'
+      },
+      {
+        id: 'express-sla',
+        title: '48-Hour Priority Express Turnaround',
+        price: 2000,
+        days: -1,
+        subtitle: 'Accelerated audit execution for urgent product launches or investor demos'
+      }
+    ];
+
+    const BASE_TIERS = {
+      starter: {
+        id: 'starter',
+        name: 'Starter Health Check',
+        price: 4999,
+        minDays: 2,
+        maxDays: 3,
+        desc: 'Single web app or Linux server audit + fix guide'
+      },
+      fullstack: {
+        id: 'fullstack',
+        name: 'Full-Stack VAPT + Cloud',
+        price: 14999,
+        minDays: 4,
+        maxDays: 6,
+        desc: 'Web/API pentest + AWS/Linux hardening + re-test'
+      },
+      enterprise: {
+        id: 'enterprise',
+        name: 'Enterprise Shield Retainer',
+        price: 29999,
+        minDays: 7,
+        maxDays: 10,
+        desc: 'Multi-asset APT/WPT/MPT + Python automation + priority DFIR'
+      }
+    };
+
+    /* State */
+    let activeFilter = 'all';
+    let selectedTierId = 'fullstack';
+    const selectedAddonIds = new Set();
+
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    /* =========================================================================
+       2. LIVE INTERACTIVE 'aruvex-cli' TERMINAL SIMULATION
+       ========================================================================= */
+    const TERMINAL_LOGS = [
+      { text: '$ aruvex-cli --target prod-api.client.in --scan all --sha256-manifest', cls: 'text-white font-semibold', delay: 250 },
+      { text: '[*] Aruvex Offensive & Forensic Engine v2.6 (Visakhapatnam, IN)', cls: 'text-slate-400', delay: 480 },
+      { text: '[*] Module [1/4]: Web API & OWASP Top 10 Fuzzing...', cls: 'text-[#00f0ff]', delay: 520 },
+      { text: '[!] CRITICAL: Broken Object Level Auth (IDOR) on /v1/orgs/{id}/keys', cls: 'text-rose-400 font-semibold', crit: 1, delay: 620 },
+      { text: '[+] Generated Express/Nginx ACL & JWT scope patch snippet', cls: 'text-[#10b981]', fixed: 1, delay: 420 },
+      { text: '[*] Module [2/4]: AWS IAM Least-Privilege & S3 Perimeter...', cls: 'text-[#00f0ff]', delay: 560 },
+      { text: '[!] HIGH: IAM role "ci-deploy-bot" grants s3:* & iam:PassRole on *', cls: 'text-amber-400 font-semibold', high: 1, delay: 560 },
+      { text: '[+] S3 BlockPublicAcls & CloudTrail KMS encryption ....... [VERIFIED]', cls: 'text-[#10b981]', fixed: 1, delay: 450 },
+      { text: '[*] Module [3/4]: CIS Linux Kernel & SSH Daemon Hardening...', cls: 'text-[#00f0ff]', delay: 540 },
+      { text: '[!] HIGH: PermitRootLogin enabled & net.ipv4.conf.all.accept_redirects=1', cls: 'text-amber-400', high: 1, delay: 500 },
+      { text: '[+] UFW, Fail2Ban & Auditd ruleset exported to fix_linux.sh', cls: 'text-[#10b981]', fixed: 1, delay: 440 },
+      { text: '[*] Module [4/4]: CHFI SHA-256 Chain-of-Custody Manifest...', cls: 'text-[#00f0ff]', delay: 520 },
+      { text: '[+] SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', cls: 'text-[#10b981] font-semibold', fixed: 1, delay: 450 },
+      { text: '>>> Scan complete. Fix-ready report & 14-day re-test token issued.', cls: 'text-[#00f0ff] font-semibold', delay: 350 }
+    ];
+
+    let activeTimers = [];
+
+    function runTerminalSimulation() {
+      try {
+        activeTimers.forEach(id => clearTimeout(id));
+        activeTimers = [];
+
+        const outEl = document.getElementById('terminal-output');
+        const barEl = document.getElementById('terminal-progress');
+        const pctEl = document.getElementById('terminal-percent');
+        const statusEl = document.getElementById('terminal-status');
+        const critEl = document.getElementById('counter-critical');
+        const highEl = document.getElementById('counter-high');
+        const fixedEl = document.getElementById('counter-fixed');
+
+        outEl.innerHTML = '';
+        barEl.style.width = '0%';
+        pctEl.textContent = '0%';
+        statusEl.textContent = 'EXECUTING: aruvex-cli --scan all --sha256-manifest';
+        statusEl.className = 'text-[#00f0ff] truncate';
+        critEl.textContent = '0';
+        highEl.textContent = '0';
+        fixedEl.textContent = '0';
+
+        let totalDelay = 0;
+        let crit = 0;
+        let high = 0;
+        let fixed = 0;
+
+        TERMINAL_LOGS.forEach((entry, idx) => {
+          totalDelay += entry.delay;
+          const timerId = setTimeout(() => {
+            const row = document.createElement('div');
+            row.className = entry.cls;
+            row.textContent = entry.text;
+            outEl.appendChild(row);
+            outEl.scrollTop = outEl.scrollHeight;
+
+            if (entry.crit) { crit += entry.crit; critEl.textContent = crit; }
+            if (entry.high) { high += entry.high; highEl.textContent = high; }
+            if (entry.fixed) { fixed += entry.fixed; fixedEl.textContent = fixed; }
+
+            const pct = Math.round(((idx + 1) / TERMINAL_LOGS.length) * 100);
+            barEl.style.width = pct + '%';
+            pctEl.textContent = pct + '%';
+
+            if (idx === TERMINAL_LOGS.length - 1) {
+              statusEl.textContent = 'COMPLETE: SHA-256 MANIFEST & FIXES READY';
+              statusEl.className = 'text-[#10b981] truncate';
+            }
+          }, totalDelay);
+          activeTimers.push(timerId);
+        });
+      } catch (err) {
+        console.error('Terminal simulation error:', err);
+      }
+    }
+
+    /* =========================================================================
+       3. 9-SERVICE CATALOG & CATEGORY FILTERING
+       ========================================================================= */
+    function renderServiceCards() {
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+
+      const items = activeFilter === 'all'
+        ? SERVICES
+        : SERVICES.filter(s => s.category === activeFilter);
+
+      grid.innerHTML = items.map(service => {
+        const isInQuote = selectedAddonIds.has(service.id);
+        return `
+          <article class="group relative rounded-2xl p-6 bg-[#0b111e]/80 border ${isInQuote ? 'border-[#00f0ff]/60 shadow-cyan-glow' : 'border-slate-800/90'} backdrop-blur-md hover:border-[#00f0ff]/55 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff]/25">
+                  ${service.code}
+                </span>
+                <span class="font-mono text-sm font-bold text-[#10b981]">
+                  ${service.priceLabel}
+                </span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-[#00f0ff] transition-colors">
+                ${service.title}
+              </h3>
+
+              <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                ${service.summary}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onclick="openScopeModal('${service.id}')"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800/85 border border-slate-700 text-xs font-display font-semibold text-white hover:bg-slate-700 hover:border-slate-600 transition-all"
+              >
+                <span>View Scope</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleServiceInQuote('${service.id}')"
+                class="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold border transition-all ${
+                  isInQuote
+                    ? 'bg-[#10b981]/20 border-[#10b981] text-[#10b981]'
+                    : 'bg-[#00f0ff]/10 border-[#00f0ff]/40 text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#05080f]'
+                }"
+              >
+                <span>${isInQuote ? '✓ Added' : '+ Quote'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setServiceFilter(filterKey) {
+      activeFilter = filterKey;
+      renderServiceCards();
+
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filterKey;
+        btn.className = active
+          ? 'filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-bold bg-[#00f0ff] text-[#05080f] transition-all'
+          : 'filter-tab px-4 py-2.5 rounded-xl text-xs font-display font-semibold bg-[#0b111e] text-slate-300 border border-slate-800 hover:border-[#00f0ff]/40 transition-all';
+      });
+    }
+
+    /* =========================================================================
+       4. SCOPE MODAL LOGIC
+       ========================================================================= */
+    function openScopeModal(serviceId) {
+      const svc = SERVICES.find(s => s.id === serviceId);
+      if (!svc) return;
+
+      document.getElementById('scope-modal-badge').textContent = `${svc.code} • ${svc.categoryLabel.toUpperCase()}`;
+      document.getElementById('scope-modal-title').textContent = svc.title;
+      document.getElementById('scope-modal-desc').textContent = svc.summary;
+      document.getElementById('scope-modal-tools').textContent = svc.tools;
+      document.getElementById('scope-modal-turnaround').textContent = svc.turnaround;
+      document.getElementById('scope-modal-price').textContent = `Starting at ${svc.priceLabel}`;
+
+      document.getElementById('scope-modal-deliverables').innerHTML = svc.deliverables.map(item => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const quoteBtn = document.getElementById('scope-modal-quote-btn');
+      const syncModalQuoteBtn = () => {
+        const added = selectedAddonIds.has(svc.id);
+        quoteBtn.textContent = added ? '✓ In Quote Builder' : '+ Add to Quote';
+        quoteBtn.className = added
+          ? 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#10b981] bg-[#10b981]/15 text-[#10b981] font-mono font-semibold text-xs sm:text-sm transition-all'
+          : 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#00f0ff]/45 bg-[#00f0ff]/10 text-[#00f0ff] font-mono font-semibold text-xs sm:text-sm hover:bg-[#00f0ff]/20 transition-all';
+      };
+      syncModalQuoteBtn();
+
+      quoteBtn.onclick = () => {
+        toggleServiceInQuote(svc.id, true);
+        syncModalQuoteBtn();
+      };
+
+      document.getElementById('scope-modal-book-btn').onclick = () => {
+        closeScopeModal();
+        openProposalModal({
+          presetService: `${svc.title} (${svc.priceLabel})`,
+          presetBudget: formatINR(svc.price)
+        });
+      };
+
+      const modal = document.getElementById('scope-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeScopeModal() {
+      const modal = document.getElementById('scope-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* =========================================================================
+       5. INTERACTIVE INR QUOTE BUILDER (SYNCED WITH 9 SERVICES)
+       ========================================================================= */
+    function getAllAddonOptions() {
+      const serviceAddons = SERVICES.map(s => ({
+        id: s.id,
+        title: `${s.title} (${s.code})`,
+        price: s.price,
+        days: 2,
+        subtitle: s.summary
+      }));
+      return [...serviceAddons, ...EXTRA_ADDONS];
+    }
+
+    function renderQuoteAddonsList() {
+      const container = document.getElementById('quote-addons-container');
+      if (!container) return;
+
+      const options = getAllAddonOptions();
+      container.innerHTML = options.map(opt => {
+        const checked = selectedAddonIds.has(opt.id);
+        return `
+          <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-[#05080f]/85 border ${checked ? 'border-[#00f0ff]/55' : 'border-slate-800/90'} hover:border-[#00f0ff]/45 cursor-pointer transition-all">
+            <div class="flex items-start gap-3 min-w-0">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleServiceInQuote('${opt.id}', false)"
+                class="mt-0.5 w-4 h-4 rounded accent-[#00f0ff] cursor-pointer shrink-0"
+              />
+              <div class="min-w-0">
+                <span class="block text-xs sm:text-sm font-semibold text-white truncate">${opt.title}</span>
+                <span class="block text-[11px] text-slate-400 truncate">${opt.subtitle}</span>
+              </div>
+            </div>
+            <span class="font-mono text-xs sm:text-sm font-bold text-[#00f0ff] shrink-0">+${formatINR(opt.price)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleServiceInQuote(addonId, notify = true) {
+      if (selectedAddonIds.has(addonId)) {
+        selectedAddonIds.delete(addonId);
+        if (notify) showToast('Removed module from INR Quote Builder.');
+      } else {
+        selectedAddonIds.add(addonId);
+        if (notify) showToast('Added module to INR Quote Builder!');
+      }
+      renderServiceCards();
+      renderQuoteAddonsList();
+      updateQuoteSummary();
+    }
+
+    function clearAllQuoteAddons() {
+      selectedAddonIds.clear();
+      renderServiceCards();
+      renderQuoteAddonsList();
+      updateQuoteSummary();
+      showToast('Quote add-ons cleared.');
+    }
+
+    function selectBaseTier(tierKey) {
+      selectedTierId = tierKey;
+
+      document.querySelectorAll('.tier-card').forEach(card => {
+        const key = card.getAttribute('data-tier');
+        const radio = card.querySelector('.tier-radio');
+        const dot = radio.querySelector('span');
+        const statusText = card.querySelector('.tier-status-text');
+        const footerRow = card.lastElementChild;
+
+        if (key === tierKey) {
+          card.classList.remove('border', 'border-slate-800');
+          card.classList.add('border-2', 'border-[#00f0ff]', 'shadow-cyan-glow');
+          radio.classList.remove('border-slate-600');
+          radio.classList.add('border-[#00f0ff]');
+          dot.classList.remove('hidden');
+          footerRow.className = 'mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-[#00f0ff]';
+          statusText.textContent = 'Selected';
+        } else {
+          card.classList.remove('border-2', 'border-[#00f0ff]', 'shadow-cyan-glow');
+          card.classList.add('border', 'border-slate-800');
+          radio.classList.remove('border-[#00f0ff]');
+          radio.classList.add('border-slate-600');
+          dot.classList.add('hidden');
+          footerRow.className = 'mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400';
+          statusText.textContent = 'Select Tier';
+        }
+      });
+
+      updateQuoteSummary();
+    }
+
+    function computeQuoteData() {
+      const tier = BASE_TIERS[selectedTierId];
+      const allOptions = getAllAddonOptions();
+      const chosenAddons = allOptions.filter(opt => selectedAddonIds.has(opt.id));
+
+      const subtotal = tier.price + chosenAddons.reduce((sum, item) => sum + item.price, 0);
+      const extraDays = chosenAddons.reduce((sum, item) => sum + item.days, 0);
+      const minDays = Math.max(1, tier.minDays + Math.max(0, Math.floor(extraDays / 2)));
+      const maxDays = Math.max(2, tier.maxDays + extraDays);
+
+      return { tier, chosenAddons, subtotal, timeline: `${minDays}–${maxDays} Business Days` };
+    }
+
+    function updateQuoteSummary() {
+      const { tier, chosenAddons, subtotal, timeline } = computeQuoteData();
+      const itemsEl = document.getElementById('quote-line-items');
+      const totalEl = document.getElementById('quote-subtotal');
+      const badgeEl = document.getElementById('quote-delivery-badge');
+
+      let html = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="font-display font-bold text-white block">${tier.name}</span>
+            <span class="text-[11px] text-slate-400">${tier.desc}</span>
+          </div>
+          <span class="font-mono font-semibold text-slate-200 shrink-0">${formatINR(tier.price)}</span>
+        </div>
+      `;
+
+      if (chosenAddons.length === 0) {
+        html += `<p class="text-xs text-slate-500 italic pt-1">No extra modules selected. Toggle add-ons on the left to customize.</p>`;
+      } else {
+        chosenAddons.forEach(addon => {
+          html += `
+            <div class="flex items-center justify-between gap-3 text-xs">
+              <span class="text-slate-300">+ ${addon.title}</span>
+              <span class="font-mono text-[#00f0ff] shrink-0">+${formatINR(addon.price)}</span>
+            </div>
+          `;
+        });
+      }
+
+      itemsEl.innerHTML = html;
+      totalEl.textContent = formatINR(subtotal);
+      badgeEl.textContent = `Est. ${timeline}`;
+    }
+
+    function buildFormattedQuoteString() {
+      const { tier, chosenAddons, subtotal, timeline } = computeQuoteData();
+      const lines = [
+        `Aruvex.in — Itemized Cybersecurity Estimate`,
+        `Base Tier: ${tier.name} (${formatINR(tier.price)})`
+      ];
+      if (chosenAddons.length > 0) {
+        lines.push(`Selected Modules:`);
+        chosenAddons.forEach(a => lines.push(`  • ${a.title} (+${formatINR(a.price)})`));
+      }
+      lines.push(`Estimated Delivery: ${timeline}`);
+      lines.push(`Estimated Subtotal: ${formatINR(subtotal)} (Includes Free 14-Day Re-Test)`);
+      return lines.join('\n');
+    }
+
+    function copyItemizedQuote() {
+      try {
+        const text = buildFormattedQuoteString();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Itemized INR quote copied to clipboard!');
+      } catch (err) {
+        showToast('Copy failed — click "Request Proposal with This Quote" instead.');
+      }
+    }
+
+    function openProposalFromQuote() {
+      const { tier, chosenAddons, subtotal, timeline } = computeQuoteData();
+      const serviceList = [tier.name, ...chosenAddons.map(a => a.title)].join(', ');
+      openProposalModal({
+        presetService: serviceList,
+        presetBudget: formatINR(subtotal),
+        presetNotes: `Quote Builder Selection (${timeline}):\n${buildFormattedQuoteString()}`
+      });
+    }
+
+    /* =========================================================================
+       6. CONSULTATION & PROPOSAL REQUEST MODAL (ARV-2026-XXXX)
+       ========================================================================= */
+    function openProposalModal(options = {}) {
+      const modal = document.getElementById('proposal-modal');
+      const form = document.getElementById('proposal-form');
+      const confirmed = document.getElementById('proposal-confirmed');
+
+      form.classList.remove('hidden');
+      confirmed.classList.add('hidden');
+
+      if (options.presetService) {
+        document.getElementById('prop-services').value = options.presetService;
+      }
+      if (options.presetBudget) {
+        document.getElementById('prop-budget').value = options.presetBudget;
+      }
+      if (options.presetNotes) {
+        document.getElementById('prop-notes').value = options.presetNotes;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProposalModal() {
+      const modal = document.getElementById('proposal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function submitProposalForm(event) {
+      event.preventDefault();
+      try {
+        const name = document.getElementById('prop-name').value.trim();
+        const email = document.getElementById('prop-email').value.trim();
+        const domain = document.getElementById('prop-domain').value.trim();
+        const services = document.getElementById('prop-services').value.trim();
+        const budget = document.getElementById('prop-budget').value.trim();
+
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        const ticketId = `ARV-2026-${randomCode}`;
+
+        document.getElementById('confirmed-ticket-badge').textContent = ticketId;
+        document.getElementById('confirmed-message').innerHTML =
+          `Thank you, <strong class="text-white">${escapeHtml(name)}</strong>. Your scoping request for <span class="font-mono text-[#00f0ff]">${escapeHtml(domain)}</span> (${escapeHtml(services)} &bull; <strong class="text-white">${escapeHtml(budget)}</strong>) has been queued. Confirmation sent to <span class="text-slate-200">${escapeHtml(email)}</span>.`;
+
+        document.getElementById('proposal-form').classList.add('hidden');
+        document.getElementById('proposal-confirmed').classList.remove('hidden');
+        document.getElementById('proposal-form').reset();
+        showToast(`Proposal logged — Ticket ${ticketId}`);
+      } catch (err) {
+        console.error('Proposal submission error:', err);
+      }
+    }
+
+    /* =========================================================================
+       7. UTILITIES & INITIALIZATION
+       ========================================================================= */
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function toggleMobileMenu(force) {
+      const drawer = document.getElementById('mobile-menu');
+      const openSvg = document.getElementById('menu-icon-open');
+      const closeSvg = document.getElementById('menu-icon-close');
+      const shouldOpen = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+
+      drawer.classList.toggle('hidden', !shouldOpen);
+      openSvg.classList.toggle('hidden', shouldOpen);
+      closeSvg.classList.toggle('hidden', !shouldOpen);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 3200);
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleMobileMenu());
+
+    document.getElementById('scope-modal').addEventListener('click', e => {
+      if (e.target.id === 'scope-modal') closeScopeModal();
+    });
+    document.getElementById('proposal-modal').addEventListener('click', e => {
+      if (e.target.id === 'proposal-modal') closeProposalModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeScopeModal();
+        closeProposalModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServiceCards();
+      renderQuoteAddonsList();
+      updateQuoteSummary();
+      runTerminalSimulation();
+    });
+  </script>
+</body>
+</html>
